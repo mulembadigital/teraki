@@ -50,11 +50,13 @@ public/images/             Fotos finais (a fornecer pelo cliente)
 O site já está construído com **placeholders de marca** (componente `MediaFrame`).
 Para ativar uma foto real:
 
-1. Gere ou recolha a imagem com o nome do slot (ex.: `hero-home.jpg`) via `docs/image-prompts.md`.
+1. Gere ou recolha a imagem com o nome do slot (ex.: `hero-home.webp`) via `docs/image-prompts.md`.
 2. Coloque o ficheiro em `public/images/`.
-3. No ficheiro de dados correspondente, defina `src: '/images/hero-home.jpg'` (ex.: `image.src` em `services.ts` / `projects.ts`).
+3. Defina `src: '/images/hero-home.webp'`:
+   - **slots de dados** (`service-*`, `project-1…6`): campo `image.src` em `app/data/services.ts` ou `app/data/projects.ts`;
+   - **slots fixos de página** (`about-team`, `careers`, `project-detalhe-1/2`): adicionar `src="/images/<slot>.webp"` ao `<MediaFrame>` na página (`quem-somos.vue`, `carreiras.vue`, `portefolio/[id].vue`).
 
-Slots usados: `hero-home`, `about-team`, `service-<slug>` (×8), `project-1…6` (+ `project-detalhe-1/2` nas páginas de detalhe), `careers`.
+Slots usados: `hero-home` ✅, `about-team`, `service-<slug>` (×8), `project-1…6`, `project-detalhe-1/2`, `careers`. O `MediaFrame` prefixa o `baseURL` do deploy automaticamente; imagens acima da dobra devem levar a prop `priority`.
 
 ## Notas de conteúdo
 

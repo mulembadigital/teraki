@@ -7,9 +7,10 @@ const props = withDefaults(
     ratio?: string
     tone?: 'light' | 'dark'
     caption?: boolean
+    priority?: boolean
     class?: string
   }>(),
-  { src: null, ratio: '16/10', tone: 'dark', caption: true },
+  { src: null, ratio: '16/10', tone: 'dark', caption: true, priority: false },
 )
 
 const baseURL = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
@@ -29,7 +30,15 @@ const resolvedSrc = computed(() =>
     ]"
     :style="{ aspectRatio: ratio }"
   >
-    <img v-if="resolvedSrc" :src="resolvedSrc" :alt="alt" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+    <img
+      v-if="resolvedSrc"
+      :src="resolvedSrc"
+      :alt="alt"
+      :loading="priority ? 'eager' : 'lazy'"
+      :fetchpriority="priority ? 'high' : undefined"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover"
+    >
     <template v-else>
       <div class="absolute inset-0" aria-hidden="true">
         <div class="absolute -right-10 -top-10 h-56 w-56 rotate-45 rounded-[2.5rem] border border-gold-500/30" />

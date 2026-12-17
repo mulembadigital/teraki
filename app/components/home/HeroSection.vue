@@ -18,8 +18,10 @@ const enter = (delay: number) =>
   <section class="inverse relative isolate flex min-h-[92vh] flex-col justify-end overflow-hidden bg-ink-900 text-paper">
     <MediaFrame
       slot="hero-home"
-      alt="Obra em construção ao pôr do sol"
+      src="/images/hero-home.webp"
+      alt="Estrutura de betão em construção ao pôr do sol, no Huambo"
       :caption="false"
+      priority
       class="absolute! inset-0 aspect-auto! h-full! w-full! rounded-none! opacity-70"
     />
     <div

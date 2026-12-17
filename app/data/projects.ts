@@ -86,7 +86,7 @@ export const projects: Project[] = [
     year: 2024,
     summary: 'Acabamentos e decoração de interior para restaurante de cozinha local.',
     body: [
-      'O objetivo era simples de dizer e difícil de fazer: um restaurante que cheire a Huambo e se sente como uma casa. Teryra quente, carvão e latão, com luz baixa sobre as mesas.',
+      'O objetivo era simples de dizer e difícil de fazer: um restaurante que cheire a Huambo e se sente como uma casa. Terracota quente, carvão e latão, com luz baixa sobre as mesas.',
       'Tratámos o espaço por camadas: pavimento, revestimentos, mobiliário fixo e iluminação. A cozinha foi executada primeiro para o restaurante abrir assim que as mesas estivessem postas.',
     ],
     scope: ['Consultoria de paleta e materiais', 'Pavimentos e revestimentos', 'Iluminação decorativa', 'Mobiliário fixo'],
