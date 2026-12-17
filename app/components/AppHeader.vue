@@ -54,7 +54,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
 <template>
   <header class="sticky top-0 z-50 border-b border-ink-900/10 bg-paper/90 backdrop-blur-md">
     <div class="container-brand flex h-16 items-center justify-between gap-4 sm:h-20">
-      <BrandLogo slogan />
+      <BrandLogo />
 
       <nav aria-label="Navegação principal" class="hidden items-center gap-1 lg:flex">
         <NuxtLink

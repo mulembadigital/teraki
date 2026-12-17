@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
   <footer class="inverse bg-ink-900 text-paper">
     <div class="container-brand grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:py-20">
       <div class="space-y-5">
-        <BrandLogo inverse slogan />
+        <BrandLogo inverse />
         <p class="max-w-xs text-sm leading-relaxed text-paper/60">
           Construção, fiscalização, projetos e serviços em {{ site.city }}, Angola.
         </p>
