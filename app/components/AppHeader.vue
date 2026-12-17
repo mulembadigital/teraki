@@ -53,8 +53,8 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
 
 <template>
   <header class="sticky top-0 z-50 border-b border-ink-900/10 bg-paper/90 backdrop-blur-md">
-    <div class="container-brand flex h-16 items-center justify-between gap-4 sm:h-20">
-      <BrandLogo />
+    <div class="container-brand flex h-20 items-center justify-between gap-4 sm:h-24">
+      <BrandLogo size="lg" />
 
       <nav aria-label="Navegação principal" class="hidden items-center gap-1 lg:flex">
         <NuxtLink
@@ -121,7 +121,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navegação"
-        class="inverse fixed inset-0 top-16 z-40 flex flex-col overflow-y-auto bg-ink-900 text-paper sm:top-20 lg:hidden"
+        class="inverse fixed inset-0 top-20 z-40 flex flex-col overflow-y-auto bg-ink-900 text-paper sm:top-24 lg:hidden"
         @keydown="trapFocus"
       >
         <nav aria-label="Navegação móvel" class="container-brand flex flex-1 flex-col justify-center py-10">

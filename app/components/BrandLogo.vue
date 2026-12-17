@@ -17,7 +17,7 @@ const onDark = computed(() => props.inverse || isDark.value)
       height="44"
       class="w-auto transition-all duration-300"
       :class="[
-        size === 'sm' ? 'h-10' : size === 'lg' ? 'h-16 sm:h-20' : 'h-12 sm:h-14',
+        size === 'sm' ? 'h-10' : size === 'lg' ? 'h-14 sm:h-[72px]' : 'h-12 sm:h-14',
         onDark ? 'logo-on-dark' : 'logo-on-light',
       ]"
     >
