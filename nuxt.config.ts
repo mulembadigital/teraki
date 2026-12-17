@@ -1,5 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/fonts', 'motion-v/nuxt'],
@@ -9,9 +11,10 @@ export default defineNuxtConfig({
     optimizeDeps: { include: ['three'] },
   },
   app: {
+    baseURL,
     head: {
       htmlAttrs: { lang: 'pt-AO' },
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL.replace(/\/$/, '')}/favicon.svg` }],
       meta: [
         { name: 'theme-color', content: '#151515' },
       ],

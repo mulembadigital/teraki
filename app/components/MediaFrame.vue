@@ -1,5 +1,5 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
   defineProps<{
     slot: string
     src?: string | null
@@ -10,6 +10,13 @@ withDefaults(
     class?: string
   }>(),
   { src: null, ratio: '16/10', tone: 'dark', caption: true },
+)
+
+const baseURL = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
+const resolvedSrc = computed(() =>
+  props.src && props.src.startsWith('/') && !props.src.startsWith('//')
+    ? baseURL + props.src
+    : props.src,
 )
 </script>
 
@@ -22,7 +29,7 @@ withDefaults(
     ]"
     :style="{ aspectRatio: ratio }"
   >
-    <img v-if="src" :src="src" :alt="alt" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+    <img v-if="resolvedSrc" :src="resolvedSrc" :alt="alt" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
     <template v-else>
       <div class="absolute inset-0" aria-hidden="true">
         <div class="absolute -right-10 -top-10 h-56 w-56 rotate-45 rounded-[2.5rem] border border-gold-500/30" />
