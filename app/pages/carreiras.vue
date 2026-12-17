@@ -66,7 +66,7 @@ const applyHref = (jobTitle?: string) =>
         </div>
 
         <aside class="h-max">
-          <MediaFrame slot="careers" alt="Equipa jovem em briefing de obra" ratio="4/3" tone="light" />
+          <MediaFrame slot="careers" src="/images/careers.webp" alt="Equipa jovem em briefing de obra" ratio="4/3" tone="light" />
           <div class="border border-ink-900/10 border-t-0 p-6">
             <h2 class="font-display text-xl">Candidatura espontânea</h2>
             <p class="mt-2 text-sm leading-relaxed text-ink-500">

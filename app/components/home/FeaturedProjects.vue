@@ -26,6 +26,7 @@ const featured = projects.slice(0, 3)
           <NuxtLink :to="`/portefolio/${featured[0]!.id}`" class="group block">
             <MediaFrame
               :slot="featured[0]!.image.slot"
+              :src="featured[0]!.image.src"
               :alt="featured[0]!.image.alt"
               ratio="21/9"
               class="transition-transform duration-700 group-hover:scale-[1.005]"
@@ -43,7 +44,7 @@ const featured = projects.slice(0, 3)
 
         <Reveal v-for="(p, i) in featured.slice(1)" :key="p.id" :delay="i * 0.1">
           <NuxtLink :to="`/portefolio/${p.id}`" class="group block">
-            <MediaFrame :slot="p.image.slot" :alt="p.image.alt" ratio="4/3" />
+            <MediaFrame :slot="p.image.slot" :src="p.image.src" :alt="p.image.alt" ratio="4/3" />
             <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="font-display text-xl text-ink-900 transition-colors group-hover:text-gold-700 sm:text-2xl">
                 {{ p.title }}

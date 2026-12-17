@@ -34,7 +34,7 @@ export const projects: Project[] = [
       'A obra foi executada em fases, com a escola em funcionamento nas áreas não intervencionadas. A fiscalização técnica acompanhou cada betonagem e registou o progresso em relatórios semanais.',
     ],
     scope: ['Estrutura e alvenarias', 'Cobertura e impermeabilização', 'Acabamentos interiores', 'Fiscalização técnica'],
-    image: { slot: 'project-1', src: null, alt: 'Edifício escolar moderno em Huambo' },
+    image: { slot: 'project-1', src: '/images/project-1.webp', alt: 'Edifício escolar moderno em Huambo' },
   },
   {
     id: 'vila-esperanca',
@@ -48,7 +48,7 @@ export const projects: Project[] = [
       'O projeto nasceu do programa da família e do terreno estreito. Cada decisão foi discutida com os donos antes de passar a peça desenhada — e cada alteração em obra voltou a ser validada.',
     ],
     scope: ['Estudo prévio', 'Projeto de arquitetura', 'Execução de obra', 'Coordenação de especialidades'],
-    image: { slot: 'project-2', src: null, alt: 'Moradia contemporânea com paredes claras e caixilharia escura' },
+    image: { slot: 'project-2', src: '/images/project-2.webp', alt: 'Moradia contemporânea com paredes claras e caixilharia escura' },
   },
   {
     id: 'sede-administrativa',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       'O átrio foi repensado para receber: pedra escura no chão, madeira na receção e luz dourada linear a guiar o visitante até ao balcão.',
     ],
     scope: ['Levantamento do estado do edifício', 'Reabilitação de fachada', 'Renovação do átrio', 'Plano de manutenção preventiva'],
-    image: { slot: 'project-3', src: null, alt: 'Átrio corporativo renovado com pedra escura e luz dourada' },
+    image: { slot: 'project-3', src: '/images/project-3.webp', alt: 'Átrio corporativo renovado com pedra escura e luz dourada' },
   },
   {
     id: 'mercado-bairro',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       'Cada lote de aço foi conferido à chegada e cada união soldada foi inspecionada antes de avançar. No fim, o relatório final listou as correções e validou a receção.',
     ],
     scope: ['Plano de fiscalização', 'Controlo de materiais', 'Relatórios semanais', 'Receção da obra'],
-    image: { slot: 'project-4', src: null, alt: 'Pavilhão de mercado em construção com estrutura metálica' },
+    image: { slot: 'project-4', src: '/images/project-4.webp', alt: 'Pavilhão de mercado em construção com estrutura metálica' },
   },
   {
     id: 'sabores-huambo',
@@ -90,7 +90,7 @@ export const projects: Project[] = [
       'Tratámos o espaço por camadas: pavimento, revestimentos, mobiliário fixo e iluminação. A cozinha foi executada primeiro para o restaurante abrir assim que as mesas estivessem postas.',
     ],
     scope: ['Consultoria de paleta e materiais', 'Pavimentos e revestimentos', 'Iluminação decorativa', 'Mobiliário fixo'],
-    image: { slot: 'project-5', src: null, alt: 'Interior de restaurante elegante com luz quente' },
+    image: { slot: 'project-5', src: '/images/project-5.webp', alt: 'Interior de restaurante elegante com luz quente' },
   },
   {
     id: 'cozinha-central',
@@ -104,7 +104,7 @@ export const projects: Project[] = [
       'As ementas são acompanhadas com as escolas e ajustadas ao contexto local. As equipas são formadas e avaliadas, e os registos diários permitem corrigir antes do problema chegar ao tabuleiro.',
     ],
     scope: ['Operação diária de preparação', 'Gestão de stocks e fornecedores', 'Distribuição às escolas', 'Relatórios de consumo'],
-    image: { slot: 'project-6', src: null, alt: 'Cozinha industrial com tabuleiros de refeições' },
+    image: { slot: 'project-6', src: '/images/project-6.webp', alt: 'Cozinha industrial com tabuleiros de refeições' },
   },
 ]
 

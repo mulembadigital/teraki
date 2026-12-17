@@ -2,6 +2,8 @@
 
 Prompts prontos a colar noutro modelo de geração de imagem. Todos em inglês (os modelos entendem melhor), com estilo consistente de marca: fotografia editorial documental, luz natural, tons dourado `#C6A046` e carvão `#151515`, contexto de Huambo, Angola.
 
+**Estado:** 18 de 19 slots preenchidos em `public/images/` — falta `service-fiscalizacao.webp` (o placeholder mantém-se nesse serviço). Extras no zip: `careers-alt.webp`, `cta-banner.webp`.
+
 **Regras comuns**
 - **Rácio e resolução:** gerar no rácio indicado, 2K ou superior. Guardar como WebP (qualidade 82–85) em `public/images/<slot>.webp`.
 - **Sem texto, letras, logótipos ou marcas de água** (o site aplica a identidade por cima).
@@ -22,7 +24,7 @@ Prompts prontos a colar noutro modelo de geração de imagem. Todos em inglês (
 
 ### `hero-home.webp` · rácio 16:9 · 2560×1440 ou superior
 
-✅ **Entregue:** `public/images/hero-home.webp` (1672×941, WebP q85), ligado no hero com `priority` (`eager` + `fetchpriority="high"`).
+✅ **Entregue:** `public/images/hero-home.webp` (1664×936, WebP), ligado no hero com `priority` (`eager` + `fetchpriority="high"`).
 
 **Prompt principal (colar tal e qual):**
 

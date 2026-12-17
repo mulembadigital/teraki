@@ -57,7 +57,7 @@ export const services: Service[] = [
       { title: 'Execução', text: 'Construção em fases, com controlo de qualidade contínuo.' },
       { title: 'Entrega', text: 'Vistoria conjunta, correções e receção da obra.' },
     ],
-    image: { slot: 'service-construcao', src: null, alt: 'Obra em construção com trabalhadores e estrutura de betão' },
+    image: { slot: 'service-construcao', src: '/images/service-construcao.webp', alt: 'Obra em construção com trabalhadores e estrutura de betão' },
   },
   {
     slug: 'estudos-e-projetos',
@@ -81,7 +81,7 @@ export const services: Service[] = [
       { title: 'Projeto', text: 'Desenvolvimento das especialidades e peças técnicas.' },
       { title: 'Entrega', text: 'Documentação pronta a licenciar e a construir.' },
     ],
-    image: { slot: 'service-estudos', src: null, alt: 'Secretária de arquiteto com plantas e maquete' },
+    image: { slot: 'service-estudos', src: '/images/service-estudos.webp', alt: 'Secretária de arquiteto com plantas e maquete' },
   },
   {
     slug: 'formacao-e-estagios',
@@ -105,7 +105,7 @@ export const services: Service[] = [
       { title: 'Prática', text: 'Formação mista: sala e obra.' },
       { title: 'Avaliação', text: 'Certificação e acompanhamento dos formandos.' },
     ],
-    image: { slot: 'service-formacao', src: null, alt: 'Formação profissional em sala com instrutor e formandos' },
+    image: { slot: 'service-formacao', src: '/images/service-formacao.webp', alt: 'Formação profissional em sala com instrutor e formandos' },
   },
   {
     slug: 'alimentacao-escolar',
@@ -129,7 +129,7 @@ export const services: Service[] = [
       { title: 'Operação', text: 'Preparação, distribuição e monitorização diária.' },
       { title: 'Melhoria', text: 'Ajustes com base nos relatórios e feedback das escolas.' },
     ],
-    image: { slot: 'service-alimentacao', src: null, alt: 'Refeições escolares servidas em cantina limpa' },
+    image: { slot: 'service-alimentacao', src: '/images/service-alimentacao.webp', alt: 'Refeições escolares servidas em cantina limpa' },
   },
   {
     slug: 'restauracao',
@@ -153,7 +153,7 @@ export const services: Service[] = [
       { title: 'Produção', text: 'Preparação, transporte e serviço no local.' },
       { title: 'Encerramento', text: 'Avaliação com o cliente e limpeza.' },
     ],
-    image: { slot: 'service-restauracao', src: null, alt: 'Prato com apresentação cuidada em ambiente de restauração' },
+    image: { slot: 'service-restauracao', src: '/images/service-restauracao.webp', alt: 'Prato com apresentação cuidada em ambiente de restauração' },
   },
   {
     slug: 'manutencao-de-edificios',
@@ -177,7 +177,7 @@ export const services: Service[] = [
       { title: 'Execução', text: 'Intervenções agendadas e urgências.' },
       { title: 'Histórico', text: 'Registo de cada intervenção para o cliente.' },
     ],
-    image: { slot: 'service-manutencao', src: null, alt: 'Técnico de manutenção a inspecionar a fachada de um edifício' },
+    image: { slot: 'service-manutencao', src: '/images/service-manutencao.webp', alt: 'Técnico de manutenção a inspecionar a fachada de um edifício' },
   },
   {
     slug: 'acabamentos-e-decoracao',
@@ -201,7 +201,7 @@ export const services: Service[] = [
       { title: 'Execução', text: 'Trabalhos por especialidade, com verificação contínua.' },
       { title: 'Revelação', text: 'Entrega final limpa, pronta a usar.' },
     ],
-    image: { slot: 'service-acabamentos', src: null, alt: 'Interior acabado com madeira, detalhes dourados e luz natural' },
+    image: { slot: 'service-acabamentos', src: '/images/service-acabamentos.webp', alt: 'Interior acabado com madeira, detalhes dourados e luz natural' },
   },
 ]
 

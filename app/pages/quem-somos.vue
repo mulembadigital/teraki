@@ -43,7 +43,7 @@ const values = [
     <section class="bg-paper py-16 lg:py-24" aria-labelledby="historia-titulo">
       <div class="container-brand grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <MediaFrame slot="about-team" alt="Equipa técnica a analisar plantas em obra" ratio="4/3" tone="light" />
+          <MediaFrame slot="about-team" src="/images/about-team.webp" alt="Equipa técnica a analisar plantas em obra" ratio="4/3" tone="light" />
         </Reveal>
         <Reveal :delay="0.1">
           <h2 id="historia-titulo" class="font-display text-3xl leading-tight sm:text-4xl">

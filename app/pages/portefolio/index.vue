@@ -50,7 +50,7 @@ const filtered = computed(() =>
           <li v-for="p in filtered" :key="p.id">
             <NuxtLink :to="`/portefolio/${p.id}`" class="block h-full">
               <article class="group flex h-full flex-col border border-ink-900/10 bg-paper transition-colors hover:border-gold-500/60">
-                <MediaFrame :slot="p.image.slot" :alt="p.image.alt" ratio="4/3" class="rounded-none!" />
+                <MediaFrame :slot="p.image.slot" :src="p.image.src" :alt="p.image.alt" ratio="4/3" class="rounded-none!" />
                 <div class="flex flex-1 flex-col gap-2 p-5">
                   <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-700">
                     {{ p.sector }} · {{ p.year }}

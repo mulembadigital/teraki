@@ -47,7 +47,7 @@ useSeoMeta({
 
     <section class="bg-paper py-14 lg:py-20">
       <div class="container-brand">
-        <MediaFrame :slot="project.image.slot" :alt="project.image.alt" ratio="21/9" />
+        <MediaFrame :slot="project.image.slot" :src="project.image.src" :alt="project.image.alt" ratio="21/9" priority />
       </div>
     </section>
 
@@ -61,8 +61,8 @@ useSeoMeta({
           </div>
 
           <div class="mt-10 grid gap-4 sm:grid-cols-2">
-            <MediaFrame slot="project-detalhe-1" alt="Detalhe da obra" ratio="4/3" tone="light" />
-            <MediaFrame slot="project-detalhe-2" alt="Detalhe do acabamento" ratio="4/3" tone="light" />
+            <MediaFrame slot="project-detalhe-1" src="/images/project-detalhe-1.webp" alt="Detalhe da obra" ratio="4/3" tone="light" />
+            <MediaFrame slot="project-detalhe-2" src="/images/project-detalhe-2.webp" alt="Detalhe do acabamento" ratio="4/3" tone="light" />
           </div>
         </div>
 

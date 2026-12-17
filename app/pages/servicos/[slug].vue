@@ -39,7 +39,7 @@ useSeoMeta({
             </NuxtLink>
           </div>
         </div>
-        <MediaFrame :slot="service.image.slot" :alt="service.image.alt" ratio="16/10" />
+        <MediaFrame :slot="service.image.slot" :src="service.image.src" :alt="service.image.alt" ratio="16/10" priority />
       </div>
     </section>
 
