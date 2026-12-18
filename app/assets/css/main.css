@@ -182,6 +182,13 @@
     @apply origin-left scale-x-100;
   }
 
+  /* Item ativo: a mesma linha, mas persistente e um grau mais forte. */
+  .link-underline[aria-current="page"]::after {
+    @apply origin-left scale-x-100 bg-gold-600;
+    height: 2px;
+    border-radius: 9999px;
+  }
+
   .prose-brand :where(h2) { @apply font-display text-2xl mt-10 mb-3; }
   .prose-brand :where(h3) { @apply font-display text-xl mt-8 mb-2; }
   .prose-brand :where(p) { @apply text-ink-500 leading-relaxed mb-4; }
