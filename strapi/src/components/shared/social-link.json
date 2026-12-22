@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_social_links",
+  "info": {
+    "displayName": "Rede social",
+    "icon": "link"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

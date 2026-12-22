@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "jobs",
+  "info": {
+    "singularName": "job",
+    "pluralName": "jobs",
+    "displayName": "Vaga"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "location": {
+      "type": "string",
+      "default": "Huambo"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Tempo inteiro",
+        "Estágio",
+        "Part-time"
+      ],
+      "default": "Tempo inteiro"
+    },
+    "department": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "requirements": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.list-item"
+    },
+    "deadline": {
+      "type": "date"
+    },
+    "isOpen": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

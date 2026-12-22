@@ -1,0 +1,765 @@
+{
+  "sectors": [
+    {
+      "name": "Construção",
+      "slug": "construcao",
+      "order": 0
+    },
+    {
+      "name": "Fiscalização",
+      "slug": "fiscalizacao",
+      "order": 1
+    },
+    {
+      "name": "Estudos e Projetos",
+      "slug": "estudos-e-projetos",
+      "order": 2
+    },
+    {
+      "name": "Manutenção",
+      "slug": "manutencao",
+      "order": 3
+    },
+    {
+      "name": "Acabamentos",
+      "slug": "acabamentos",
+      "order": 4
+    },
+    {
+      "name": "Restauração",
+      "slug": "restauracao",
+      "order": 5
+    }
+  ],
+  "services": [
+    {
+      "title": "Fiscalização de Obras",
+      "shortTitle": "Fiscalização",
+      "slug": "fiscalizacao-de-obras",
+      "icon": "ClipboardCheck",
+      "summary": "Acompanhamento técnico permanente de obras, garantindo qualidade, prazos e conformidade com o projeto.",
+      "intro": "Fiscalizamos obras de edifícios e infraestruturas em todas as fases, do arranque à receção. A nossa equipa verifica a execução face ao projeto, controla materiais e mão de obra, e reporta tudo com transparência para que a sua obra avance com confiança.",
+      "deliverables": [
+        {
+          "text": "Verificação da conformidade técnica e documental da obra"
+        },
+        {
+          "text": "Controlo de qualidade de materiais e execução"
+        },
+        {
+          "text": "Relatórios periódicos de progresso, com registo fotográfico"
+        },
+        {
+          "text": "Controlo de prazos, medições e autos de execução"
+        },
+        {
+          "text": "Apoio na receção provisória e definitiva da obra"
+        }
+      ],
+      "process": [
+        {
+          "title": "Diagnóstico",
+          "text": "Análise do projeto, caderno de encargos e estado atual da obra."
+        },
+        {
+          "title": "Plano de fiscalização",
+          "text": "Definição de pontos críticos, visitas e formato de reporte."
+        },
+        {
+          "title": "Acompanhamento",
+          "text": "Visitas regulares, ensaios e validações em obra."
+        },
+        {
+          "title": "Relatório final",
+          "text": "Síntese, não conformidades e recomendações antes da receção."
+        }
+      ],
+      "image": null,
+      "order": 0
+    },
+    {
+      "title": "Construção de Obras",
+      "shortTitle": "Construção",
+      "slug": "construcao-de-obras",
+      "icon": "Building2",
+      "summary": "Execução de obras de construção civil para habitação, comércio e instalações institucionais.",
+      "intro": "Construímos com rigor: habitação, edifícios comerciais e equipamentos públicos. Coordenamos equipas, materiais e prazos com um único foco, entregar uma obra sólida, bem acabada e dentro do orçamento combinado.",
+      "deliverables": [
+        {
+          "text": "Execução de estruturas, alvenarias e coberturas"
+        },
+        {
+          "text": "Gestão de mão de obra e segurança no estaleiro"
+        },
+        {
+          "text": "Coordenação com fiscalização e projetistas"
+        },
+        {
+          "text": "Controlo de custos, cronograma e qualidade"
+        },
+        {
+          "text": "Entrega com limpeza final e verificação de acabamentos"
+        }
+      ],
+      "process": [
+        {
+          "title": "Orçamento",
+          "text": "Levantamento de quantidades e proposta detalhada."
+        },
+        {
+          "title": "Preparação",
+          "text": "Estaleiro, logística, segurança e cronograma."
+        },
+        {
+          "title": "Execução",
+          "text": "Construção em fases, com controlo de qualidade contínuo."
+        },
+        {
+          "title": "Entrega",
+          "text": "Vistoria conjunta, correções e receção da obra."
+        }
+      ],
+      "image": "service-construcao.webp",
+      "order": 1
+    },
+    {
+      "title": "Elaboração de Estudos e Projetos",
+      "shortTitle": "Estudos e Projetos",
+      "slug": "estudos-e-projetos",
+      "icon": "DraftingCompass",
+      "summary": "Estudos de viabilidade e projetos de arquitetura e engenharia, do conceito ao documento executável.",
+      "intro": "Um bom projeto resolve o futuro da obra antes de a começar. Elaboramos estudos e projetos alinhados com o uso, o terreno e o orçamento, incluindo peças desenhadas e memória técnica prontas para licenciamento e execução.",
+      "deliverables": [
+        {
+          "text": "Levantamento e análise do terreno e do programa do cliente"
+        },
+        {
+          "text": "Estudos de viabilidade técnica e económica"
+        },
+        {
+          "text": "Projeto de arquitetura e especialidades de engenharia"
+        },
+        {
+          "text": "Peças desenhadas, memória descritiva e medição"
+        },
+        {
+          "text": "Apoio no processo de licenciamento"
+        }
+      ],
+      "process": [
+        {
+          "title": "Escuta",
+          "text": "Programa, expectativas, terreno e orçamento."
+        },
+        {
+          "title": "Estudo prévio",
+          "text": "Hipóteses e solução conceptual comparadas."
+        },
+        {
+          "title": "Projeto",
+          "text": "Desenvolvimento das especialidades e peças técnicas."
+        },
+        {
+          "title": "Entrega",
+          "text": "Documentação pronta a licenciar e a construir."
+        }
+      ],
+      "image": "service-estudos.webp",
+      "order": 2
+    },
+    {
+      "title": "Formação Profissional e Estágios",
+      "shortTitle": "Formação e Estágios",
+      "slug": "formacao-e-estagios",
+      "icon": "GraduationCap",
+      "summary": "Formação prática em construção, arquitetura e serviços, com estágios integrados no dia a dia das obras.",
+      "intro": "Transferimos conhecimento como construímos: com prática real. Ministramos formação profissional e recebemos estagiários em obra, em parceria com instituições de ensino, formando técnicos para o mercado angolano.",
+      "deliverables": [
+        {
+          "text": "Formações práticas em construção civil e arquitetura"
+        },
+        {
+          "text": "Estágios acompanhados em obras e serviços"
+        },
+        {
+          "text": "Materiais de apoio e avaliação de competências"
+        },
+        {
+          "text": "Certificados e relatórios de desempenho"
+        },
+        {
+          "text": "Parcerias com escolas e centros de formação"
+        }
+      ],
+      "process": [
+        {
+          "title": "Necessidade",
+          "text": "Identificação de competências a desenvolver."
+        },
+        {
+          "title": "Programa",
+          "text": "Desenho da formação e seleção de formadores."
+        },
+        {
+          "title": "Prática",
+          "text": "Formação mista: sala e obra."
+        },
+        {
+          "title": "Avaliação",
+          "text": "Certificação e acompanhamento dos formandos."
+        }
+      ],
+      "image": "service-formacao.webp",
+      "order": 3
+    },
+    {
+      "title": "Fornecimento de Alimentação Escolar",
+      "shortTitle": "Alimentação Escolar",
+      "slug": "alimentacao-escolar",
+      "icon": "UtensilsCrossed",
+      "summary": "Fornecimento e preparação de refeições escolares equilibradas, com higiene rigorosa e logística fiável.",
+      "intro": "Uma boa refeição sustenta uma boa aprendizagem. Fornecemos e preparamos alimentação escolar equilibrada, com controlo de higiene, equipas treinadas e logística que cumpre horários e volumes em escolas e cantinas.",
+      "deliverables": [
+        {
+          "text": "Ementas equilibradas adaptadas ao contexto local"
+        },
+        {
+          "text": "Preparação e acondicionamento com controlo de higiene"
+        },
+        {
+          "text": "Gestão de stocks e fornecedores certificados"
+        },
+        {
+          "text": "Distribuição pontual às escolas"
+        },
+        {
+          "text": "Relatórios de consumo e qualidade"
+        }
+      ],
+      "process": [
+        {
+          "title": "Levantamento",
+          "text": "Número de alunos, escolas, cozinhas e condições."
+        },
+        {
+          "title": "Ementa",
+          "text": "Plano alimentar e cadeia de fornecimento."
+        },
+        {
+          "title": "Operação",
+          "text": "Preparação, distribuição e monitorização diária."
+        },
+        {
+          "title": "Melhoria",
+          "text": "Ajustes com base nos relatórios e feedback das escolas."
+        }
+      ],
+      "image": "service-alimentacao.webp",
+      "order": 4
+    },
+    {
+      "title": "Restauração e Serviços Similares",
+      "shortTitle": "Restauração",
+      "slug": "restauracao",
+      "icon": "ChefHat",
+      "summary": "Serviços de restauração para eventos, empresas e instituições, com cozinha própria e equipa dedicada.",
+      "intro": "Cozinhamos para pessoas, não só para números. Prestamos serviços de restauração para eventos, empresas e instituições, combinando sabores locais com padrões de higiene e apresentação exigentes.",
+      "deliverables": [
+        {
+          "text": "Menus personalizados para eventos e refeições corporativas"
+        },
+        {
+          "text": "Cozinha, equipa e equipamento completos"
+        },
+        {
+          "text": "Serviço de sala e montagem de espaços"
+        },
+        {
+          "text": "Controlo de higiene e segurança alimentar"
+        },
+        {
+          "text": "Capacidade para pequenos e grandes volumes"
+        }
+      ],
+      "process": [
+        {
+          "title": "Pedido",
+          "text": "Evento, número de pessoas, preferências e local."
+        },
+        {
+          "title": "Proposta",
+          "text": "Menu, logística e orçamento fechado."
+        },
+        {
+          "title": "Produção",
+          "text": "Preparação, transporte e serviço no local."
+        },
+        {
+          "title": "Encerramento",
+          "text": "Avaliação com o cliente e limpeza."
+        }
+      ],
+      "image": "service-restauracao.webp",
+      "order": 5
+    },
+    {
+      "title": "Manutenção de Edifícios",
+      "shortTitle": "Manutenção",
+      "slug": "manutencao-de-edificios",
+      "icon": "Wrench",
+      "summary": "Manutenção preventiva e corretiva de edifícios, para prolongar a vida das suas instalações.",
+      "intro": "Edifícios bem mantidos valem mais e falham menos. Fazemos manutenção preventiva e corretiva de edifícios, com planos de rotina, intervenções pontuais e resposta rápida a avarias.",
+      "deliverables": [
+        {
+          "text": "Planos de manutenção preventiva"
+        },
+        {
+          "text": "Reparação de alvenarias, coberturas e impermeabilizações"
+        },
+        {
+          "text": "Manutenção de instalações elétricas e hidráulicas"
+        },
+        {
+          "text": "Reabilitação de fachadas e áreas comuns"
+        },
+        {
+          "text": "Relatórios de estado e intervenções realizadas"
+        }
+      ],
+      "process": [
+        {
+          "title": "Inspeção",
+          "text": "Levantamento do estado do edifício."
+        },
+        {
+          "title": "Plano",
+          "text": "Prioridades, rotinas e orçamento anual."
+        },
+        {
+          "title": "Execução",
+          "text": "Intervenções agendadas e urgências."
+        },
+        {
+          "title": "Histórico",
+          "text": "Registo de cada intervenção para o cliente."
+        }
+      ],
+      "image": "service-manutencao.webp",
+      "order": 6
+    },
+    {
+      "title": "Acabamentos e Decoração de Interiores e Exterior",
+      "shortTitle": "Acabamentos e Decoração",
+      "slug": "acabamentos-e-decoracao",
+      "icon": "PaintRoller",
+      "summary": "Acabamentos finos e decoração de interiores e exteriores, do revestimento ao último detalhe.",
+      "intro": "O último detalhe é o que fica na memória. Executamos acabamentos e decoração de interiores e exteriores, com atenção ao material, à cor e à luz, transformando espaços em lugares com emoção.",
+      "deliverables": [
+        {
+          "text": "Pintura, estuque, cerâmica e pavimentos"
+        },
+        {
+          "text": "Revestimentos de madeira, pedra e metal"
+        },
+        {
+          "text": "Iluminação decorativa e mobiliário fixo"
+        },
+        {
+          "text": "Decoração de exteriores e jardins"
+        },
+        {
+          "text": "Consultoria de paleta de cores e materiais"
+        }
+      ],
+      "process": [
+        {
+          "title": "Concept",
+          "text": "Estilo, materiais e orçamento."
+        },
+        {
+          "title": "Amostras",
+          "text": "Seleção de acabamentos e prova em obra."
+        },
+        {
+          "title": "Execução",
+          "text": "Trabalhos por especialidade, com verificação contínua."
+        },
+        {
+          "title": "Revelação",
+          "text": "Entrega final limpa, pronta a usar."
+        }
+      ],
+      "image": "service-acabamentos.webp",
+      "order": 7
+    }
+  ],
+  "projects": [
+    {
+      "title": "Centro Escolar Municipal",
+      "slug": "centro-escolar",
+      "sector": "construcao",
+      "location": "Huambo",
+      "year": 2026,
+      "summary": "Construção de salas de aula e espaço de convívio, com fiscalização técnica integrada.",
+      "body": [
+        {
+          "text": "Um equipamento escolar pensado de fora para dentro: primeiro o percurso dos alunos e a luz natural nas salas, depois a estrutura e os materiais que aguentam o dia a dia de centenas de crianças."
+        },
+        {
+          "text": "A obra foi executada em fases, com a escola em funcionamento nas áreas não intervencionadas. A fiscalização técnica acompanhou cada betonagem e registou o progresso em relatórios semanais."
+        }
+      ],
+      "scope": [
+        {
+          "text": "Estrutura e alvenarias"
+        },
+        {
+          "text": "Cobertura e impermeabilização"
+        },
+        {
+          "text": "Acabamentos interiores"
+        },
+        {
+          "text": "Fiscalização técnica"
+        }
+      ],
+      "image": "project-1.webp",
+      "detail1": "project-detalhe-1.webp",
+      "detail2": "project-detalhe-2.webp",
+      "featured": true,
+      "order": 0
+    },
+    {
+      "title": "Residência Nova Esperança",
+      "slug": "vila-esperanca",
+      "sector": "estudos-e-projetos",
+      "location": "Huambo",
+      "year": 2025,
+      "summary": "Projeto e execução de moradia contemporânea com pátio interior e pergolado.",
+      "body": [
+        {
+          "text": "Uma moradia para o clima do planalto: pátio interior para sombra e ventilação, pergolado a filtrar o sol poente e materiais locais sempre que possível."
+        },
+        {
+          "text": "O projeto nasceu do programa da família e do terreno estreito. Cada decisão foi discutida com os donos antes de passar a peça desenhada — e cada alteração em obra voltou a ser validada."
+        }
+      ],
+      "scope": [
+        {
+          "text": "Estudo prévio"
+        },
+        {
+          "text": "Projeto de arquitetura"
+        },
+        {
+          "text": "Execução de obra"
+        },
+        {
+          "text": "Coordenação de especialidades"
+        }
+      ],
+      "image": "project-2.webp",
+      "detail1": "project-detalhe-1.webp",
+      "detail2": "project-detalhe-2.webp",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "title": "Reabilitação de Sede Administrativa",
+      "slug": "sede-administrativa",
+      "sector": "manutencao",
+      "location": "Huambo",
+      "year": 2025,
+      "summary": "Manutenção profunda e renovação do átrio de um edifício corporativo.",
+      "body": [
+        {
+          "text": "Um edifício em uso não pode parar. Organizámos a obra por alas e horários, mantendo o atendimento ao público aberto durante toda a intervenção."
+        },
+        {
+          "text": "O átrio foi repensado para receber: pedra escura no chão, madeira na receção e luz dourada linear a guiar o visitante até ao balcão."
+        }
+      ],
+      "scope": [
+        {
+          "text": "Levantamento do estado do edifício"
+        },
+        {
+          "text": "Reabilitação de fachada"
+        },
+        {
+          "text": "Renovação do átrio"
+        },
+        {
+          "text": "Plano de manutenção preventiva"
+        }
+      ],
+      "image": "project-3.webp",
+      "detail1": "project-detalhe-1.webp",
+      "detail2": "project-detalhe-2.webp",
+      "featured": true,
+      "order": 2
+    },
+    {
+      "title": "Mercado de Bairro",
+      "slug": "mercado-bairro",
+      "sector": "fiscalizacao",
+      "location": "Huambo",
+      "year": 2024,
+      "summary": "Fiscalização de pavilhão com estrutura metálica e cobertura de grande vão.",
+      "body": [
+        {
+          "text": "Um mercado é uma máquina de circulação: bancas, cargas, pessoas. A fiscalização centrou-se na segurança da estrutura metálica e na qualidade da cobertura de grande vão."
+        },
+        {
+          "text": "Cada lote de aço foi conferido à chegada e cada união soldada foi inspecionada antes de avançar. No fim, o relatório final listou as correções e validou a receção."
+        }
+      ],
+      "scope": [
+        {
+          "text": "Plano de fiscalização"
+        },
+        {
+          "text": "Controlo de materiais"
+        },
+        {
+          "text": "Relatórios semanais"
+        },
+        {
+          "text": "Receção da obra"
+        }
+      ],
+      "image": "project-4.webp",
+      "detail1": "project-detalhe-1.webp",
+      "detail2": "project-detalhe-2.webp",
+      "featured": false,
+      "order": 3
+    },
+    {
+      "title": "Restaurante Sabores do Huambo",
+      "slug": "sabores-huambo",
+      "sector": "acabamentos",
+      "location": "Huambo",
+      "year": 2024,
+      "summary": "Acabamentos e decoração de interior para restaurante de cozinha local.",
+      "body": [
+        {
+          "text": "O objetivo era simples de dizer e difícil de fazer: um restaurante que cheire a Huambo e se sente como uma casa. Terracota quente, carvão e latão, com luz baixa sobre as mesas."
+        },
+        {
+          "text": "Tratámos o espaço por camadas: pavimento, revestimentos, mobiliário fixo e iluminação. A cozinha foi executada primeiro para o restaurante abrir assim que as mesas estivessem postas."
+        }
+      ],
+      "scope": [
+        {
+          "text": "Consultoria de paleta e materiais"
+        },
+        {
+          "text": "Pavimentos e revestimentos"
+        },
+        {
+          "text": "Iluminação decorativa"
+        },
+        {
+          "text": "Mobiliário fixo"
+        }
+      ],
+      "image": "project-5.webp",
+      "detail1": "project-detalhe-1.webp",
+      "detail2": "project-detalhe-2.webp",
+      "featured": false,
+      "order": 4
+    },
+    {
+      "title": "Cozinha Central de Refeições Escolares",
+      "slug": "cozinha-central",
+      "sector": "restauracao",
+      "location": "Huambo",
+      "year": 2023,
+      "summary": "Operação de preparação e distribuição de refeições para escolas locais.",
+      "body": [
+        {
+          "text": "Uma cozinha central serve muitas escolas: o desafio é higiene, consistência e pontualidade. Definimos fluxos de trabalho que separam cargas, preparação e distribuição."
+        },
+        {
+          "text": "As ementas são acompanhadas com as escolas e ajustadas ao contexto local. As equipas são formadas e avaliadas, e os registos diários permitem corrigir antes do problema chegar ao tabuleiro."
+        }
+      ],
+      "scope": [
+        {
+          "text": "Operação diária de preparação"
+        },
+        {
+          "text": "Gestão de stocks e fornecedores"
+        },
+        {
+          "text": "Distribuição às escolas"
+        },
+        {
+          "text": "Relatórios de consumo"
+        }
+      ],
+      "image": "project-6.webp",
+      "detail1": "project-detalhe-1.webp",
+      "detail2": "project-detalhe-2.webp",
+      "featured": false,
+      "order": 5
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Engenheiro(a) Civil",
+      "slug": "engenheiro-civil",
+      "location": "Huambo",
+      "type": "Tempo inteiro",
+      "department": "Obras",
+      "summary": "Coordenação de obras de edifícios, do planeamento à entrega.",
+      "requirements": [
+        {
+          "text": "Licenciatura em Engenharia Civil"
+        },
+        {
+          "text": "Experiência em direção ou coordenação de obra"
+        },
+        {
+          "text": "Domínio de autocad e folhas de cálculo"
+        },
+        {
+          "text": "Boa comunicação com equipas e clientes"
+        }
+      ],
+      "isOpen": true
+    },
+    {
+      "title": "Técnico(a) de Fiscalização",
+      "slug": "tecnico-fiscalizacao",
+      "location": "Huambo",
+      "type": "Tempo inteiro",
+      "department": "Fiscalização",
+      "summary": "Acompanhamento técnico de obras e produção de relatórios de progresso.",
+      "requirements": [
+        {
+          "text": "Formação em construção civil ou engenharia"
+        },
+        {
+          "text": "Leitura de projetos e caderno de encargos"
+        },
+        {
+          "text": "Atenção ao detalhe e redação clara"
+        },
+        {
+          "text": "Disponibilidade para visitas de obra"
+        }
+      ],
+      "isOpen": true
+    },
+    {
+      "title": "Estágio em Restauração e Alimentação Escolar",
+      "slug": "estagio-restauracao",
+      "location": "Huambo",
+      "type": "Estágio",
+      "department": "Serviços",
+      "summary": "Apoio à preparação e distribuição de refeições em contexto escolar.",
+      "requirements": [
+        {
+          "text": "Interesse por cozinha e serviço de refeições"
+        },
+        {
+          "text": "Higiene, responsabilidade e trabalho em equipa"
+        },
+        {
+          "text": "Disponibilidade parcial (mínimo 3 meses)"
+        }
+      ],
+      "isOpen": true
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Como peço um orçamento?",
+      "answer": "Pode usar o formulário da página Contactos, escrever-nos para o e-mail indicado ou chamar no WhatsApp. Diga-nos o tipo de serviço, a localização e, se possível, anexe plantas ou fotos. Respondemos com os próximos passos.",
+      "order": 0
+    },
+    {
+      "question": "Trabalham fora do Huambo?",
+      "answer": "A nossa sede é em Huambo e é onde operamos diariamente. Para obras e serviços noutras províncias, avaliamos caso a caso a viabilidade logística antes de apresentar proposta.",
+      "order": 1
+    },
+    {
+      "question": "Qual é a diferença entre fiscalização e construção?",
+      "answer": "Na construção, executamos a obra. Na fiscalização, representamos os interesses do dono de obra: verificamos a qualidade, os prazos e a conformidade da execução feita por outra empresa. Não fiscalizamos obras que nós próprios construímos.",
+      "order": 2
+    },
+    {
+      "question": "Que fases tem um projeto com a TERAKI?",
+      "answer": "Normalmente: conversa inicial e levantamento, proposta com orçamento, preparação técnica, execução (obra, formação ou serviço) e entrega com vistoria. Cada fase tem um responsável e documentação própria.",
+      "order": 3
+    },
+    {
+      "question": "Recebem estagiários?",
+      "answer": "Sim. Temos estágios em obra e em serviços, e damos preferência a jovens em formação nas áreas de construção, arquitetura, gestão e restauração. Veja as vagas na página Carreiras.",
+      "order": 4
+    },
+    {
+      "question": "Que cuidados têm com a alimentação escolar?",
+      "answer": "Aplicamos controlo de higiene em toda a cadeia: fornecedores, armazenamento, preparação e distribuição. As equipas são formadas e as ementas são acompanhadas com as escolas.",
+      "order": 5
+    },
+    {
+      "question": "Quanto tempo demora uma obra?",
+      "answer": "Depende da dimensão e da complexidade. Depois do diagnóstico, apresentamos um cronograma realista por fases, com marcos claros para acompanhar o progresso.",
+      "order": 6
+    },
+    {
+      "question": "A TERAKI está formalizada?",
+      "answer": "Sim. Somos uma sociedade comercial angolana registada, com sede em Huambo e gerência exercida pelos sócios Álvaro Martins Catumbela Calunga e Euclides Amaro Valério Chienco.",
+      "order": 7
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "A equipa da TERAKI acompanhou-nos do primeiro estudo à entrega da obra. Comunicação clara, obra limpa e prazos cumpridos.",
+      "author": "Direção de Projeto",
+      "role": "Cliente institucional · Huambo",
+      "order": 0
+    },
+    {
+      "quote": "O que mais valorizo é o cuidado com os detalhes. O acabamento do nosso espaço ficou exactamente como imaginámos.",
+      "author": "Proprietária",
+      "role": "Remodelação de interiores · Huambo",
+      "order": 1
+    },
+    {
+      "quote": "A fiscalização foi decisiva para a qualidade final. Recebemos relatórios regulares e nunca ficámos sem resposta.",
+      "author": "Gestão de Obra",
+      "role": "Empreendimento privado · Huambo",
+      "order": 2
+    }
+  ],
+  "siteSetting": {
+    "name": "TERAKI",
+    "legalName": "TERAKI – Comércio, Serviços e Arquitetura, Lda",
+    "tagline": "Ter emoção em sua volta",
+    "city": "Huambo",
+    "province": "Huambo",
+    "address": "Cidade Baixa, Rua Garcia da Horta, Casa s/ número, Huambo, Angola",
+    "phone": "+244 900 000 000",
+    "whatsapp": "+244 900 000 000",
+    "email": "geral@teraki.co.ao",
+    "hours": "Segunda a sexta, 08h00 – 17h00",
+    "domain": "https://www.teraki.co.ao",
+    "socials": [
+      {
+        "label": "Facebook",
+        "href": "#"
+      },
+      {
+        "label": "Instagram",
+        "href": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "#"
+      }
+    ]
+  }
+}
