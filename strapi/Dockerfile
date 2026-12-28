@@ -7,7 +7,7 @@ ENV NODE_ENV=production
 WORKDIR /opt/app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install -g npm@^11 && npm ci --no-audit --no-fund
 
 COPY . .
 RUN npm run build
