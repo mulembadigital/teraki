@@ -1,21 +1,31 @@
 <script setup lang="ts">
 import { ArrowLeft, ArrowUpRight, MapPin } from '@lucide/vue'
-import { getProject, projects } from '~/data/projects'
 
+const { projects } = useCmsContent()
 const route = useRoute()
-const project = getProject(String(route.params.id))
+const project = computed(() => projects.value.find(p => p.id === String(route.params.id)))
 
-if (!project) {
+if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado' })
 }
 
-const i = projects.findIndex(p => p.id === project!.id)
-const prev = projects[(i - 1 + projects.length) % projects.length]!
-const next = projects[(i + 1) % projects.length]!
+const i = computed(() => projects.value.findIndex(p => p.id === project.value?.id))
+const prev = computed(() => projects.value[(i.value - 1 + projects.value.length) % projects.value.length]!)
+const next = computed(() => projects.value[(i.value + 1) % projects.value.length]!)
+const detail1 = computed(() => project.value?.detail1 ?? {
+  slot: 'project-detalhe-1',
+  src: '/images/project-detalhe-1.webp',
+  alt: 'Detalhe da obra',
+})
+const detail2 = computed(() => project.value?.detail2 ?? {
+  slot: 'project-detalhe-2',
+  src: '/images/project-detalhe-2.webp',
+  alt: 'Detalhe do acabamento',
+})
 
 useSeoMeta({
-  title: project!.title,
-  description: project!.summary,
+  title: computed(() => project.value?.title || ''),
+  description: computed(() => project.value?.summary || ''),
 })
 </script>
 
@@ -61,8 +71,8 @@ useSeoMeta({
           </div>
 
           <div class="mt-10 grid gap-4 sm:grid-cols-2">
-            <MediaFrame slot="project-detalhe-1" src="/images/project-detalhe-1.webp" alt="Detalhe da obra" ratio="4/3" tone="light" />
-            <MediaFrame slot="project-detalhe-2" src="/images/project-detalhe-2.webp" alt="Detalhe do acabamento" ratio="4/3" tone="light" />
+            <MediaFrame :slot="detail1.slot" :src="detail1.src" :alt="detail1.alt" ratio="4/3" tone="light" />
+            <MediaFrame :slot="detail2.slot" :src="detail2.src" :alt="detail2.alt" ratio="4/3" tone="light" />
           </div>
         </div>
 

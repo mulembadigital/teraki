@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { faqs } from '~/data/faqs'
+const { faqs } = useCmsContent()
 
 useSeoMeta({
   title: 'Perguntas Frequentes',

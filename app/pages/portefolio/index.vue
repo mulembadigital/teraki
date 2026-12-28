@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { projects, projectSectors } from '~/data/projects'
+import { projectSectors } from '~/data/projects'
+
+const { projects } = useCmsContent()
 
 useSeoMeta({
   title: 'Portefólio',
@@ -8,9 +10,12 @@ useSeoMeta({
 })
 
 const active = ref<string>('Todos')
-const filters = ['Todos', ...projectSectors]
+const filters = computed(() => [
+  'Todos',
+  ...new Set([...projectSectors, ...projects.value.map(p => p.sector)]),
+])
 const filtered = computed(() =>
-  active.value === 'Todos' ? projects : projects.filter(p => p.sector === active.value),
+  active.value === 'Todos' ? projects.value : projects.value.filter(p => p.sector === active.value),
 )
 </script>
 

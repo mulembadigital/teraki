@@ -1,7 +1,27 @@
 // Dados institucionais e contactos.
 // PLACEHOLDER: telefone, WhatsApp, e-mail e redes sociais são exemplos editáveis aqui.
 
-export const site = {
+export interface SocialLink {
+  label: string
+  href: string
+}
+
+export interface Site {
+  name: string
+  legalName: string
+  tagline: string
+  city: string
+  province: string
+  address: string
+  phone: string
+  whatsapp: string
+  email: string
+  hours: string
+  domain: string
+  socials: SocialLink[]
+}
+
+export const site: Site = {
   name: 'TERAKI',
   legalName: 'TERAKI – Comércio, Serviços e Arquitetura, Lda',
   tagline: 'Ter emoção em sua volta',
@@ -18,7 +38,7 @@ export const site = {
     { label: 'Instagram', href: '#' }, // PLACEHOLDER
     { label: 'LinkedIn', href: '#' }, // PLACEHOLDER
   ],
-} as const
+}
 
 export const nav = [
   { label: 'Início', to: '/' },

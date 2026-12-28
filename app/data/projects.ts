@@ -1,5 +1,11 @@
 // Projetos ilustrativos (placeholder) até existirem casos reais aprovados para publicação.
 
+export interface ProjectImage {
+  slot: string
+  src: string | null
+  alt: string
+}
+
 export interface Project {
   id: string
   title: string
@@ -9,7 +15,9 @@ export interface Project {
   summary: string
   body: string[]
   scope: string[]
-  image: { slot: string; src: string | null; alt: string }
+  image: ProjectImage
+  detail1?: ProjectImage
+  detail2?: ProjectImage
 }
 
 export const projectSectors = [

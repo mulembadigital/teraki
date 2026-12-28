@@ -1,21 +1,20 @@
 <script setup lang="ts">
 import { ArrowUpRight, Check } from '@lucide/vue'
-import { getService, services } from '~/data/services'
-import { faqs } from '~/data/faqs'
 
+const { services, faqs } = useCmsContent()
 const route = useRoute()
-const service = getService(String(route.params.slug))
+const service = computed(() => services.value.find(s => s.slug === String(route.params.slug)))
 
-if (!service) {
+if (!service.value) {
   throw createError({ statusCode: 404, statusMessage: 'Serviço não encontrado' })
 }
 
-const others = services.filter(s => s.slug !== service.slug).slice(0, 4)
-const pageFaqs = faqs.slice(0, 4)
+const others = computed(() => services.value.filter(s => s.slug !== service.value?.slug).slice(0, 4))
+const pageFaqs = computed(() => faqs.value.slice(0, 4))
 
 useSeoMeta({
-  title: service.title,
-  description: service.summary,
+  title: computed(() => service.value?.title || ''),
+  description: computed(() => service.value?.summary || ''),
 })
 </script>
 

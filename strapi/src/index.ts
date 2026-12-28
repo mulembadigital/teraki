@@ -137,8 +137,11 @@ async function grantPublicRead(strapi: StrapiLike) {
 function setupRebuildDispatch(strapi: StrapiLike) {
   const token = process.env.GITHUB_DISPATCH_TOKEN;
   const repo = process.env.GITHUB_REPO || 'mulembadigital/teraki';
-  if (!token) {
-    strapi.log.info('[dispatch] GITHUB_DISPATCH_TOKEN ausente: rebuild automático desativado');
+  const coolifyUrl = process.env.COOLIFY_URL;
+  const coolifyToken = process.env.COOLIFY_API_TOKEN;
+  const coolifySiteUuid = process.env.COOLIFY_SITE_UUID;
+  if (!token && !(coolifyUrl && coolifyToken && coolifySiteUuid)) {
+    strapi.log.info('[dispatch] tokens de rebuild ausentes: rebuild automático desativado');
     return;
   }
 
@@ -146,21 +149,40 @@ function setupRebuildDispatch(strapi: StrapiLike) {
   const trigger = async () => {
     if (Date.now() - last < 60_000) return;
     last = Date.now();
-    try {
-      const res = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'User-Agent': 'teraki-cms',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ event_type: 'strapi-publish' }),
-      });
-      if (!res.ok) strapi.log.warn(`[dispatch] GitHub respondeu ${res.status}`);
-      else strapi.log.info('[dispatch] rebuild do site pedido ao GitHub');
-    } catch (e) {
-      strapi.log.warn(`[dispatch] falhou: ${String(e)}`);
+    if (token) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'teraki-cms',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ event_type: 'strapi-publish' }),
+        });
+        if (!res.ok) strapi.log.warn(`[dispatch] GitHub respondeu ${res.status}`);
+        else strapi.log.info('[dispatch] rebuild do site pedido ao GitHub');
+      } catch (e) {
+        strapi.log.warn(`[dispatch] GitHub falhou: ${String(e)}`);
+      }
+    }
+
+    if (coolifyUrl && coolifyToken && coolifySiteUuid) {
+      try {
+        const res = await fetch(`${coolifyUrl.replace(/\/$/, '')}/api/v1/deploy`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${coolifyToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ uuid: coolifySiteUuid }),
+        });
+        if (!res.ok) strapi.log.warn(`[dispatch] Coolify respondeu ${res.status}`);
+        else strapi.log.info('[dispatch] rebuild do site pedido ao Coolify');
+      } catch (e) {
+        strapi.log.warn(`[dispatch] Coolify falhou: ${String(e)}`);
+      }
     }
   };
 

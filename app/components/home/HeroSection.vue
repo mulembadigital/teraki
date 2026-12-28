@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowDown, ArrowUpRight, MapPin } from '@lucide/vue'
-import { site } from '~/data/site'
 
+const { site } = useCmsContent()
 const reduced = usePrefersReducedMotion()
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const enter = (delay: number) =>

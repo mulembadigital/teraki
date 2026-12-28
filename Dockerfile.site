@@ -7,7 +7,9 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 
 ARG NUXT_APP_BASE_URL=/
+ARG STRAPI_URL=https://admin.teraki.org
 ENV NUXT_APP_BASE_URL=$NUXT_APP_BASE_URL
+ENV STRAPI_URL=$STRAPI_URL
 RUN npm run generate
 
 FROM nginx:alpine

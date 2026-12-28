@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight, HelpCircle, Menu, Moon, Sun, X } from '@lucide/vue'
-import { nav, site } from '~/data/site'
+import { nav } from '~/data/site'
+
+const { site } = useCmsContent()
 
 const open = ref(false)
 const route = useRoute()

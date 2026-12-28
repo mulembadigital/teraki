@@ -1,6 +1,14 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
-import { services } from '~/data/services'
+const cms = useCms()
+const strapi = useStrapi()
+const cmsUrl = String(useRuntimeConfig().public.cmsUrl || '')
+
+const { data: cmsData } = await useAsyncData('cms-content', () => loadCmsContent(strapi, cmsUrl), {
+  default: () => cms.value,
+})
+if (cmsData.value) cms.value = cmsData.value
+
+const { site, services } = useCmsContent()
 
 useHead({
   titleTemplate: (title?: string) => (title ? `${title} · TERAKI` : 'TERAKI · Construção, Fiscalização, Projetos e Serviços · Huambo'),
@@ -18,11 +26,11 @@ useSeoMeta({
 const jsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: site.legalName,
+  name: site.value.legalName,
   alternateName: 'TERAKI',
-  slogan: site.tagline,
-  email: site.email,
-  telephone: site.phone,
+  slogan: site.value.tagline,
+  email: site.value.email,
+  telephone: site.value.phone,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Cidade Baixa, Rua Garcia da Horta, Casa s/ número',
@@ -30,7 +38,7 @@ const jsonLd = computed(() => ({
     addressCountry: 'AO',
   },
   areaServed: 'Huambo, Angola',
-  knowsAbout: services.map(s => s.title),
+  knowsAbout: services.value.map(s => s.title),
 }))
 
 useHead({

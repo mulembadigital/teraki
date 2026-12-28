@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
-import { testimonials } from '~/data/testimonials'
 
+const { testimonials } = useCmsContent()
 const index = ref(0)
-const current = computed(() => testimonials[index.value]!)
+const current = computed(() => testimonials.value[index.value] ?? testimonials.value[0]!)
 
 function prev() {
-  index.value = (index.value - 1 + testimonials.length) % testimonials.length
+  index.value = (index.value - 1 + testimonials.value.length) % testimonials.value.length
 }
 function next() {
-  index.value = (index.value + 1) % testimonials.length
+  index.value = (index.value + 1) % testimonials.value.length
 }
 </script>
 

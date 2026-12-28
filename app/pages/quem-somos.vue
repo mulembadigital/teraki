@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Compass, Handshake, HeartHandshake, ShieldCheck } from '@lucide/vue'
-import { leadership, site } from '~/data/site'
-import { services } from '~/data/services'
+import { leadership } from '~/data/site'
+
+const { services, site } = useCmsContent()
 
 useSeoMeta({
   title: 'Quem Somos',

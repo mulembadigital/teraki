@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
-import { jobs } from '~/data/jobs'
+
+const { jobs } = useCmsContent()
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight, MapPin, Plus } from '@lucide/vue'
-import { jobs } from '~/data/jobs'
-import { site } from '~/data/site'
+
+const { jobs, site } = useCmsContent()
 
 useSeoMeta({
   title: 'Carreiras',
@@ -10,7 +10,7 @@ useSeoMeta({
 })
 
 const applyHref = (jobTitle?: string) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(jobTitle ? `Candidatura · ${jobTitle}` : 'Candidatura espontânea')}`
+  `mailto:${site.value.email}?subject=${encodeURIComponent(jobTitle ? `Candidatura · ${jobTitle}` : 'Candidatura espontânea')}`
 </script>
 
 <template>

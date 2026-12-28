@@ -1,10 +1,21 @@
 import tailwindcss from '@tailwindcss/vite'
 
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
+const strapiUrl = process.env.STRAPI_URL || ''
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
-  modules: ['@nuxt/fonts', 'motion-v/nuxt'],
+  modules: ['@nuxt/fonts', 'motion-v/nuxt', '@nuxtjs/strapi'],
+  strapi: {
+    url: strapiUrl,
+    prefix: '/api',
+    version: 'v5',
+  },
+  runtimeConfig: {
+    public: {
+      cmsUrl: strapiUrl,
+    },
+  },
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],

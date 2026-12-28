@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from '@lucide/vue'
-import { nav, site } from '~/data/site'
-import { services } from '~/data/services'
+import { nav } from '~/data/site'
 
+const { site, services } = useCmsContent()
 const year = new Date().getFullYear()
 </script>
 
@@ -59,7 +59,7 @@ const year = new Date().getFullYear()
           </li>
           <li>
             <NuxtLink to="/servicos" class="font-semibold text-gold-400 hover:text-gold-300">
-              Ver todos os 8 serviços
+              Ver todos os {{ services.length }} serviços
             </NuxtLink>
           </li>
         </ul>

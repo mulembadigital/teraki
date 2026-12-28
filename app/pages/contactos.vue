@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from '@lucide/vue'
-import { services } from '~/data/services'
-import { site } from '~/data/site'
+
+const { services, site } = useCmsContent()
 
 useSeoMeta({
   title: 'Contactos',
@@ -14,7 +14,7 @@ const errors = reactive<Record<string, string>>({})
 const sent = ref(false)
 const successRef = ref<HTMLElement | null>(null)
 
-const wa = computed(() => `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`)
+const wa = computed(() => `https://wa.me/${site.value.whatsapp.replace(/\D/g, '')}`)
 
 function validate() {
   for (const k of Object.keys(errors)) delete errors[k]

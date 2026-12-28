@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { services } from '~/data/services'
+const { services } = useCmsContent()
 
-const items = services.map(s => s.title)
-const row = [...items, ...items]
+const items = computed(() => services.value.map(s => s.title))
+const row = computed(() => [...items.value, ...items.value])
 </script>
 
 <template>

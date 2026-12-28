@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
-import { projects } from '~/data/projects'
 
-const featured = projects.slice(0, 3)
+const { projects } = useCmsContent()
+const featured = computed(() => projects.value.slice(0, 3))
 </script>
 
 <template>

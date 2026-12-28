@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [strapi-publish]
 
 permissions:
   contents: read
@@ -28,6 +30,7 @@ jobs:
         run: npm run generate
         env:
           NUXT_APP_BASE_URL: /teraki/
+          STRAPI_URL: ${{ vars.STRAPI_URL || 'https://admin.teraki.org' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

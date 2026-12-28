@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight, MessageCircle } from '@lucide/vue'
-import { site } from '~/data/site'
+const { site } = useCmsContent()
 
 withDefaults(
   defineProps<{
@@ -13,7 +13,7 @@ withDefaults(
   },
 )
 
-const wa = computed(() => `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`)
+const wa = computed(() => `https://wa.me/${site.value.whatsapp.replace(/\D/g, '')}`)
 </script>
 
 <template>
