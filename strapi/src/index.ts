@@ -177,6 +177,16 @@ export default defineApp({
   register() {},
 
   async bootstrap({ strapi }) {
+    if (process.env.NODE_ENV === 'production' && !(await strapi.db.query('admin::user').count())) {
+      const email = process.env.INITIAL_ADMIN_EMAIL;
+      const password = process.env.INITIAL_ADMIN_PASSWORD;
+      if (!email || !password || password.length < 20) {
+        throw new Error('Configure INITIAL_ADMIN_EMAIL e INITIAL_ADMIN_PASSWORD antes do primeiro arranque.');
+      }
+      await strapi.service('admin::user').createFirstAdmin({
+        email, password, firstname: 'Mulemba', lastname: 'Digital',
+      });
+    }
     try {
       await seedContent(strapi as unknown as StrapiLike);
       await grantPublicRead(strapi as unknown as StrapiLike);
