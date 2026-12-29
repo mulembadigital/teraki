@@ -1,9 +1,16 @@
 // Testemunhos ilustrativos (placeholder) até existirem depoimentos reais autorizados.
 
+export interface TestimonialImage {
+  slot: string
+  src: string | null
+  alt: string
+}
+
 export interface Testimonial {
   quote: string
   name: string
   role: string
+  image?: TestimonialImage | null
 }
 
 export const testimonials: Testimonial[] = [

@@ -761,5 +761,61 @@
         "href": "#"
       }
     ]
-  }
+  },
+  "partners": [
+    {
+      "name": "Álvaro Martins Catumbela Calunga",
+      "role": "Gerência",
+      "area": "Direção de operações e obras",
+      "order": 0,
+      "image": null
+    },
+    {
+      "name": "Euclides Amaro Valério Chienco",
+      "role": "Gerência",
+      "area": "Direção técnica e desenvolvimento",
+      "order": 1,
+      "image": null
+    }
+  ],
+  "posts": [
+    {
+      "title": "Bem-vindo ao blog da TERAKI",
+      "slug": "bem-vindo-ao-blog-da-teraki",
+      "excerpt": "Novidades, obras e ideias da TERAKI em Huambo.",
+      "author": "TERAKI",
+      "category": "Empresa",
+      "cover": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Este é o novo espaço da TERAKI para partilhar projetos, novidades e conhecimentos sobre construção, fiscalização e serviços em Angola."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "children": [
+            {
+              "type": "text",
+              "text": "O que vamos partilhar"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Aqui vamos publicar atualizações sobre obras, estudos, formação e serviços, sempre que houver algo útil para clientes, parceiros e equipa."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

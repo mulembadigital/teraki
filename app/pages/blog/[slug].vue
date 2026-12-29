@@ -1,0 +1,64 @@
+<script setup lang="ts">
+import { ArrowLeft } from '@lucide/vue'
+
+const { posts } = useCmsContent()
+const route = useRoute()
+const post = computed(() => posts.value.find(p => p.slug === String(route.params.slug)))
+
+if (!post.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Artigo não encontrado' })
+}
+
+useSeoMeta({
+  title: computed(() => post.value?.title || 'Blog'),
+  description: computed(() => post.value?.excerpt || ''),
+})
+</script>
+
+<template>
+  <div v-if="post">
+    <section class="inverse relative overflow-hidden border-b border-paper/10 bg-ink-900 text-paper">
+      <div class="container-brand py-14 sm:py-18 lg:py-20">
+        <NuxtLink
+          to="/blog"
+          class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-paper/60 transition-colors hover:text-gold-400"
+        >
+          <ArrowLeft class="size-4" aria-hidden="true" />
+          Blog
+        </NuxtLink>
+        <div class="mt-6 max-w-4xl">
+          <p class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-gold-400">
+            <span v-if="post.category">{{ post.category }}</span>
+            <span v-if="post.category && post.publishedAt" aria-hidden="true">·</span>
+            <time v-if="post.publishedAt" :datetime="post.publishedAt">{{ formatDate(post.publishedAt) }}</time>
+          </p>
+          <h1 class="mt-4 font-display text-4xl leading-[1.02] sm:text-5xl lg:text-6xl">{{ post.title }}</h1>
+          <p v-if="post.excerpt" class="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">{{ post.excerpt }}</p>
+          <p v-if="post.author" class="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-paper/50">
+            Por {{ post.author }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="post.cover?.src" class="bg-paper pt-10 lg:pt-14">
+      <div class="container-brand">
+        <MediaFrame :slot="post.cover.slot" :src="post.cover.src" :alt="post.cover.alt" ratio="21/9" priority />
+      </div>
+    </section>
+
+    <article class="bg-paper py-12 lg:py-16">
+      <div class="container-brand">
+        <BlogContent :blocks="post.content" />
+        <div class="mt-12 border-t border-ink-900/10 pt-8">
+          <NuxtLink to="/blog" class="btn-outline text-sm">
+            <ArrowLeft class="size-4" aria-hidden="true" />
+            Voltar ao blog
+          </NuxtLink>
+        </div>
+      </div>
+    </article>
+
+    <CtaBanner />
+  </div>
+</template>

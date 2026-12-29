@@ -55,7 +55,14 @@ function next() {
               {{ current.quote }}
             </blockquote>
             <figcaption class="mt-8 flex items-center gap-4">
-              <span class="flex size-11 items-center justify-center rounded-full border border-gold-500/50 font-display text-lg text-gold-400" aria-hidden="true">
+              <img
+                v-if="current.image?.src"
+                :src="current.image.src"
+                :alt="current.image.alt"
+                loading="lazy"
+                class="size-11 rounded-full object-cover border border-gold-500/50"
+              >
+              <span v-else class="flex size-11 items-center justify-center rounded-full border border-gold-500/50 font-display text-lg text-gold-400" aria-hidden="true">
                 {{ current.name.charAt(0) }}
               </span>
               <span>

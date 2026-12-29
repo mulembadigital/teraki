@@ -45,6 +45,7 @@ export const nav = [
   { label: 'Quem Somos', to: '/quem-somos' },
   { label: 'Serviços', to: '/servicos' },
   { label: 'Portefólio', to: '/portefolio' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Carreiras', to: '/carreiras' },
   { label: 'Contactos', to: '/contactos' },
 ] as const

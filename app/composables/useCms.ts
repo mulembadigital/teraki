@@ -8,6 +8,10 @@ import type { Job } from '~/data/jobs'
 import { jobs as staticJobs } from '~/data/jobs'
 import type { Testimonial } from '~/data/testimonials'
 import { testimonials as staticTestimonials } from '~/data/testimonials'
+import type { Partner } from '~/data/partners'
+import { partners as staticPartners } from '~/data/partners'
+import type { Post } from '~/data/posts'
+import { posts as staticPosts } from '~/data/posts'
 import type { Site } from '~/data/site'
 import { site as staticSite } from '~/data/site'
 
@@ -18,6 +22,8 @@ export interface CmsContent {
   faqs: Faq[]
   jobs: Job[]
   testimonials: Testimonial[]
+  partners: Partner[]
+  posts: Post[]
 }
 
 const fallbackContent: CmsContent = {
@@ -27,6 +33,8 @@ const fallbackContent: CmsContent = {
   faqs: staticFaqs,
   jobs: staticJobs,
   testimonials: staticTestimonials,
+  partners: staticPartners,
+  posts: staticPosts,
 }
 
 export function useCms() {
@@ -42,6 +50,8 @@ export function useCmsContent() {
     faqs: computed(() => cms.value.faqs),
     jobs: computed(() => cms.value.jobs),
     testimonials: computed(() => cms.value.testimonials),
+    partners: computed(() => cms.value.partners),
+    posts: computed(() => cms.value.posts),
   }
 }
 
@@ -71,12 +81,14 @@ async function fetchCmsContent(strapi: any, cmsUrl: string): Promise<CmsContent>
   const fetchOptions = { timeout: 6000 }
   const query = { populate: '*', pagination: { pageSize: 100 } }
 
-  const [servicesRes, projectsRes, jobsRes, faqsRes, testimonialsRes, siteRes] = await Promise.all([
+  const [servicesRes, projectsRes, jobsRes, faqsRes, testimonialsRes, partnersRes, postsRes, siteRes] = await Promise.all([
     safe(strapi.find('services', { ...query, sort: ['order:asc'] }, fetchOptions), null, 'serviços'),
     safe(strapi.find('projects', { ...query, sort: ['order:asc'] }, fetchOptions), null, 'projetos'),
     safe(strapi.find('jobs', { ...query }, fetchOptions), null, 'vagas'),
     safe(strapi.find('faqs', { ...query, sort: ['order:asc'] }, fetchOptions), null, 'FAQ'),
     safe(strapi.find('testimonials', { ...query, sort: ['order:asc'] }, fetchOptions), null, 'testemunhos'),
+    safe(strapi.find('partners', { ...query, sort: ['order:asc'] }, fetchOptions), null, 'sócios'),
+    safe(strapi.find('posts', { ...query, sort: ['publishedAt:desc'] }, fetchOptions), null, 'blog'),
     safe(strapi.findOne('site-setting', undefined, { populate: '*' }, fetchOptions), null, 'configurações do site'),
   ])
 
@@ -153,8 +165,50 @@ async function fetchCmsContent(strapi: any, cmsUrl: string): Promise<CmsContent>
         quote: t.quote || '',
         name: t.author || 'Cliente',
         role: t.role || '',
+        image: t.image
+          ? {
+              slot: `testimonial-${t.documentId || t.id}`,
+              src: mediaUrl(t.image, cmsUrl),
+              alt: t.image.alternativeText || t.author || 'Cliente',
+            }
+          : null,
       }))
     : fallbackContent.testimonials
+
+  const partners: Partner[] = partnersRes
+    ? (partnersRes.data || []).map((p: any): Partner => ({
+        name: p.name || '',
+        role: p.role || '',
+        area: p.area || '',
+        image: p.image
+          ? {
+              slot: `partner-${p.documentId || p.id}`,
+              src: mediaUrl(p.image, cmsUrl),
+              alt: p.image.alternativeText || p.name || '',
+            }
+          : null,
+      }))
+    : fallbackContent.partners
+
+  const posts: Post[] = postsRes
+    ? (postsRes.data || []).map((p: any): Post => ({
+        id: p.slug || p.documentId || String(p.id),
+        slug: p.slug || p.documentId || String(p.id),
+        title: p.title || '',
+        excerpt: p.excerpt || '',
+        author: p.author || 'TERAKI',
+        category: p.category || '',
+        publishedAt: p.publishedAt || p.createdAt || '',
+        cover: p.cover
+          ? {
+              slot: `post-${p.slug || p.documentId}`,
+              src: mediaUrl(p.cover, cmsUrl),
+              alt: p.cover.alternativeText || p.title || '',
+            }
+          : null,
+        content: Array.isArray(p.content) ? p.content : [],
+      }))
+    : fallbackContent.posts
 
   const rawSite = siteRes?.data
   const site: Site = rawSite
@@ -184,5 +238,7 @@ async function fetchCmsContent(strapi: any, cmsUrl: string): Promise<CmsContent>
     jobs: jobs.length ? jobs : fallbackContent.jobs,
     faqs,
     testimonials,
+    partners,
+    posts,
   }
 }

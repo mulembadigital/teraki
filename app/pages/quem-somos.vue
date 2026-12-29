@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Compass, Handshake, HeartHandshake, ShieldCheck } from '@lucide/vue'
-import { leadership } from '~/data/site'
 
-const { services, site } = useCmsContent()
+const { services, site, partners } = useCmsContent()
+const leadershipNames = computed(() => partners.value.map(p => p.name).join(' e '))
 
 useSeoMeta({
   title: 'Quem Somos',
@@ -58,8 +58,8 @@ const values = [
               fiscalização, estudos e projetos, formação, alimentação escolar, restauração,
               manutenção e acabamentos.
             </p>
-            <p>
-              A gerência é exercida por {{ leadership[0]!.name }} e {{ leadership[1]!.name }},
+            <p v-if="leadershipNames">
+              A gerência é exercida por {{ leadershipNames }},
               que acompanham pessoalmente os projetos e respondem por eles.
             </p>
             <p>
@@ -116,8 +116,15 @@ const values = [
           </p>
         </div>
         <ul class="grid gap-6 sm:grid-cols-2">
-          <li v-for="p in leadership" :key="p.name" class="border border-ink-900/10 bg-paper p-6 sm:p-8">
-            <span class="flex size-14 rotate-45 items-center justify-center rounded-xl border border-gold-500/50" aria-hidden="true">
+          <li v-for="p in partners" :key="p.name" class="border border-ink-900/10 bg-paper p-6 sm:p-8">
+            <img
+              v-if="p.image?.src"
+              :src="p.image.src"
+              :alt="p.image.alt"
+              loading="lazy"
+              class="size-28 rounded-2xl object-cover object-center border border-gold-500/30"
+            >
+            <span v-else class="flex size-14 rotate-45 items-center justify-center rounded-xl border border-gold-500/50" aria-hidden="true">
               <span class="-rotate-45 font-display text-xl text-gold-700">{{ p.name.split(' ').map(w => w[0]).slice(0, 2).join('') }}</span>
             </span>
             <h3 class="mt-5 font-display text-xl leading-snug text-ink-900">{{ p.name }}</h3>

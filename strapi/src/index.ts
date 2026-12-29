@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineApp } from '@strapi/strapi';
 import type { Core } from '@strapi/strapi';
+import { migrateUploadsToWebp } from './utils/webp';
 
 const SEED_DIR = path.join(process.cwd(), 'seed');
 
@@ -12,6 +13,8 @@ const PUBLIC_UIDS = [
   'api::job.job',
   'api::faq.faq',
   'api::testimonial.testimonial',
+  'api::partner.partner',
+  'api::post.post',
   'api::site-setting.site-setting',
 ] as const;
 
@@ -102,6 +105,20 @@ async function seedContent(strapi: StrapiLike) {
   if ((await strapi.documents('api::testimonial.testimonial').count({})) === 0 && seed.testimonials) {
     for (const t of seed.testimonials) {
       await strapi.documents('api::testimonial.testimonial').create({ data: t, status: 'published' });
+    }
+  }
+
+  // Sócios
+  if ((await strapi.documents('api::partner.partner').count({})) === 0 && seed.partners) {
+    for (const p of seed.partners) {
+      await strapi.documents('api::partner.partner').create({ data: p, status: 'published' });
+    }
+  }
+
+  // Blog
+  if ((await strapi.documents('api::post.post').count({})) === 0 && seed.posts) {
+    for (const p of seed.posts) {
+      await strapi.documents('api::post.post').create({ data: p, status: 'published' });
     }
   }
 
@@ -212,6 +229,7 @@ export default defineApp({
     try {
       await seedContent(strapi as unknown as StrapiLike);
       await grantPublicRead(strapi as unknown as StrapiLike);
+      await migrateUploadsToWebp(strapi);
     } catch (e) {
       strapi.log.error(`[seed] falhou: ${String(e)}`);
     }
