@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.teraki.co.ao/sitemap.xml
+Sitemap: https://teraki.org/sitemap.xml

@@ -1,9 +1,13 @@
 <script setup lang="ts">
 const { site } = useCmsContent()
 
-useSeoMeta({
+usePageSeo({
   title: 'Política de Privacidade',
   description: 'Como a TERAKI recolhe, usa e protege os dados pessoais enviados através deste site.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Política de Privacidade', path: '/privacidade' },
+  ],
 })
 </script>
 

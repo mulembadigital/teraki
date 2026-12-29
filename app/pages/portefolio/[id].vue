@@ -23,9 +23,32 @@ const detail2 = computed(() => project.value?.detail2 ?? {
   alt: 'Detalhe do acabamento',
 })
 
-useSeoMeta({
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
+
+usePageSeo({
   title: computed(() => project.value?.title || ''),
   description: computed(() => project.value?.summary || ''),
+  image: computed(() => project.value?.image.src),
+  breadcrumbs: computed(() => [
+    { name: 'Início', path: '/' },
+    { name: 'Portefólio', path: '/portefolio' },
+    { name: project.value?.title || '', path: `/portefolio/${project.value?.id || ''}` },
+  ]),
+  schema: computed(() =>
+    project.value
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.value.title,
+          description: project.value.summary,
+          url: `${siteUrl}/portefolio/${project.value.id}`,
+          image: project.value.image.src || undefined,
+          genre: project.value.sector,
+          creator: { '@id': `${siteUrl}/#organization` },
+          locationCreated: { '@type': 'Place', name: project.value.location },
+        }
+      : null,
+  ),
 })
 </script>
 

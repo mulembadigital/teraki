@@ -1,9 +1,22 @@
 <script setup lang="ts">
 const { faqs } = useCmsContent()
 
-useSeoMeta({
+usePageSeo({
   title: 'Perguntas Frequentes',
   description: 'Dúvidas comuns sobre orçamentos, prazos, fiscalização, estágios e alimentação escolar na TERAKI.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Perguntas Frequentes', path: '/faq' },
+  ],
+  schema: computed(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.value.map(f => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  })),
 })
 </script>
 

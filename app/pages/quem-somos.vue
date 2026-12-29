@@ -3,11 +3,34 @@ import { Compass, Handshake, HeartHandshake, ShieldCheck } from '@lucide/vue'
 
 const { services, site, partners } = useCmsContent()
 const leadershipNames = computed(() => partners.value.map(p => p.name).join(' e '))
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
 
-useSeoMeta({
+usePageSeo({
   title: 'Quem Somos',
   description:
     'Conheça a TERAKI – Comércio, Serviços e Arquitetura, Lda: sociedade angolana com sede em Huambo, gerida por Álvaro Martins Catumbela Calunga e Euclides Amaro Valério Chienco.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Quem Somos', path: '/quem-somos' },
+  ],
+  schema: computed(() => [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'Quem Somos · TERAKI',
+      url: `${siteUrl}/quem-somos`,
+      about: { '@id': `${siteUrl}/#organization` },
+    },
+    ...partners.value.map(p => ({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: p.name,
+      jobTitle: p.role || undefined,
+      description: p.area || undefined,
+      image: p.image?.src || undefined,
+      worksFor: { '@id': `${siteUrl}/#organization` },
+    })),
+  ]),
 })
 
 const values = [

@@ -11,10 +11,45 @@ if (!service.value) {
 
 const others = computed(() => services.value.filter(s => s.slug !== service.value?.slug).slice(0, 4))
 const pageFaqs = computed(() => faqs.value.slice(0, 4))
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
 
-useSeoMeta({
+usePageSeo({
   title: computed(() => service.value?.title || ''),
   description: computed(() => service.value?.summary || ''),
+  image: computed(() => service.value?.image.src),
+  breadcrumbs: computed(() => [
+    { name: 'Início', path: '/' },
+    { name: 'Serviços', path: '/servicos' },
+    { name: service.value?.title || '', path: `/servicos/${service.value?.slug || ''}` },
+  ]),
+  schema: computed(() => {
+    if (!service.value) return []
+    const schema: Record<string, any>[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: service.value.title,
+        serviceType: service.value.title,
+        description: service.value.summary,
+        url: `${siteUrl}/servicos/${service.value.slug}`,
+        image: service.value.image.src || undefined,
+        provider: { '@id': `${siteUrl}/#organization` },
+        areaServed: [{ '@type': 'City', name: 'Huambo' }, { '@type': 'Country', name: 'Angola' }],
+      },
+    ]
+    if (pageFaqs.value.length) {
+      schema.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: pageFaqs.value.map(f => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      })
+    }
+    return schema
+  }),
 })
 </script>
 

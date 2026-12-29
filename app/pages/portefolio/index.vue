@@ -2,11 +2,28 @@
 import { projectSectors } from '~/data/projects'
 
 const { projects } = useCmsContent()
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
 
-useSeoMeta({
+usePageSeo({
   title: 'Portefólio',
   description:
     'Projetos e obras da TERAKI em Huambo: construção, fiscalização, estudos e projetos, manutenção, acabamentos e restauração.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Portefólio', path: '/portefolio' },
+  ],
+  schema: computed(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Portefólio TERAKI',
+    description: 'Projetos e obras da TERAKI em Huambo e Angola.',
+    hasPart: projects.value.map(p => ({
+      '@type': 'CreativeWork',
+      name: p.title,
+      url: `${siteUrl}/portefolio/${p.id}`,
+      image: p.image.src || undefined,
+    })),
+  })),
 })
 
 const active = ref<string>('Todos')

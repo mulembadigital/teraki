@@ -32,7 +32,7 @@ export const site: Site = {
   whatsapp: '+244 900 000 000', // PLACEHOLDER
   email: 'geral@teraki.co.ao', // PLACEHOLDER
   hours: 'Segunda a sexta, 08h00 – 17h00',
-  domain: 'https://www.teraki.co.ao', // PLACEHOLDER
+  domain: 'https://teraki.org',
   socials: [
     { label: 'Facebook', href: '#' }, // PLACEHOLDER
     { label: 'Instagram', href: '#' }, // PLACEHOLDER

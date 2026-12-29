@@ -2,11 +2,31 @@
 import { ArrowUpRight, MapPin, Plus } from '@lucide/vue'
 
 const { jobs, site } = useCmsContent()
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
 
-useSeoMeta({
+usePageSeo({
   title: 'Carreiras',
   description:
     'Vagas e estágios na TERAKI, Huambo: engenharia civil, fiscalização, restauração e alimentação escolar. Candidatura por e-mail.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Carreiras', path: '/carreiras' },
+  ],
+  schema: computed(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Carreiras · TERAKI',
+    url: `${siteUrl}/carreiras`,
+    description: 'Vagas e estágios na TERAKI em Huambo, Angola.',
+    hasPart: jobs.value.map(j => ({
+      '@type': 'JobPosting',
+      title: j.title,
+      description: j.summary,
+      hiringOrganization: { '@id': `${siteUrl}/#organization` },
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: j.location, addressCountry: 'AO' } },
+      employmentType: j.type === 'Estágio' ? 'INTERN' : j.type === 'Part-time' ? 'PART_TIME' : 'FULL_TIME',
+    })),
+  })),
 })
 
 const applyHref = (jobTitle?: string) =>

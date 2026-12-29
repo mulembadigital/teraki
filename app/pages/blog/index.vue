@@ -1,9 +1,30 @@
 <script setup lang="ts">
 const { posts } = useCmsContent()
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
 
-useSeoMeta({
+usePageSeo({
   title: 'Blog',
   description: 'Novidades, obras e conhecimentos da TERAKI sobre construção, fiscalização, projetos e serviços em Angola.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Blog', path: '/blog' },
+  ],
+  schema: computed(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Blog TERAKI',
+    url: `${siteUrl}/blog`,
+    inLanguage: 'pt-AO',
+    publisher: { '@id': `${siteUrl}/#organization` },
+    blogPost: posts.value.map(p => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      description: p.excerpt || undefined,
+      datePublished: p.publishedAt || undefined,
+      url: `${siteUrl}/blog/${p.slug}`,
+      image: p.cover?.src || undefined,
+    })),
+  })),
 })
 </script>
 

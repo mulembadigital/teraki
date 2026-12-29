@@ -1,0 +1,21 @@
+# TERAKI
+
+> TERAKI – Comércio, Serviços e Arquitetura, Lda é uma empresa angolana com sede em Huambo, que presta serviços de construção de obras, fiscalização, estudos e projetos, formação profissional e estágios, alimentação escolar, restauração, manutenção de edifícios e acabamentos.
+
+## Páginas principais
+
+- [Início](https://teraki.org/): apresentação da TERAKI, áreas de serviço e projetos.
+- [Quem Somos](https://teraki.org/quem-somos): história, missão, valores, sócios e gerência.
+- [Serviços](https://teraki.org/servicos): oito áreas de atuação, entregáveis e processo de trabalho.
+- [Portefólio](https://teraki.org/portefolio): projetos e obras em Huambo e Angola.
+- [Blog](https://teraki.org/blog): novidades, obras e conhecimentos da TERAKI.
+- [Carreiras](https://teraki.org/carreiras): vagas e estágios.
+- [Perguntas Frequentes](https://teraki.org/faq): respostas sobre orçamentos, prazos, fiscalização e serviços.
+- [Contactos](https://teraki.org/contactos): formulário, telefone, WhatsApp, e-mail e morada.
+
+## Contactos
+
+- Morada: Cidade Baixa, Rua Garcia da Horta, Casa s/ número, Huambo, Angola
+- E-mail: geral@teraki.co.ao
+- Telefone: +244 900 000 000
+- Horário: Segunda a sexta, 08h00 – 17h00

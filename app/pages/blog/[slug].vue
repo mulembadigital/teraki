@@ -9,9 +9,38 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Artigo não encontrado' })
 }
 
-useSeoMeta({
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
+
+usePageSeo({
   title: computed(() => post.value?.title || 'Blog'),
   description: computed(() => post.value?.excerpt || ''),
+  image: computed(() => post.value?.cover?.src),
+  type: 'article',
+  publishedTime: computed(() => post.value?.publishedAt),
+  author: computed(() => post.value?.author),
+  breadcrumbs: computed(() => [
+    { name: 'Início', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.value?.title || '', path: `/blog/${post.value?.slug || ''}` },
+  ]),
+  schema: computed(() =>
+    post.value
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.value.title,
+          description: post.value.excerpt || undefined,
+          datePublished: post.value.publishedAt || undefined,
+          dateModified: post.value.publishedAt || undefined,
+          author: { '@type': 'Organization', name: post.value.author || 'TERAKI', url: siteUrl },
+          publisher: { '@id': `${siteUrl}/#organization` },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/blog/${post.value.slug}` },
+          image: post.value.cover?.src || undefined,
+          articleSection: post.value.category || undefined,
+          inLanguage: 'pt-AO',
+        }
+      : null,
+  ),
 })
 </script>
 

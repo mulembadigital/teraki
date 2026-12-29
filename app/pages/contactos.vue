@@ -2,11 +2,23 @@
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from '@lucide/vue'
 
 const { services, site } = useCmsContent()
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://teraki.org').replace(/\/$/, '')
 
-useSeoMeta({
+usePageSeo({
   title: 'Contactos',
   description:
     'Contacte a TERAKI em Huambo: formulário de orçamento, telefone, WhatsApp, e-mail e morada.',
+  breadcrumbs: [
+    { name: 'Início', path: '/' },
+    { name: 'Contactos', path: '/contactos' },
+  ],
+  schema: computed(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contactos · TERAKI',
+    url: `${siteUrl}/contactos`,
+    mainEntity: { '@id': `${siteUrl}/#organization` },
+  })),
 })
 
 const form = reactive({ nome: '', email: '', telefone: '', empresa: '', servico: '', mensagem: '' })

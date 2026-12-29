@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 const strapiUrl = process.env.STRAPI_URL || ''
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://teraki.org'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -14,6 +15,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       cmsUrl: strapiUrl,
+      siteUrl,
+    },
+  },
+  nitro: {
+    prerender: {
+      routes: ['/sitemap.xml'],
     },
   },
   css: ['~/assets/css/main.css'],

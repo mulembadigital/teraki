@@ -1,8 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'Construção, Fiscalização, Projetos e Serviços',
   description:
     'Empresa angolana com sede em Huambo: construção de obras, fiscalização, estudos e projetos, formação e estágios, alimentação escolar, restauração, manutenção de edifícios e acabamentos.',
+  breadcrumbs: [{ name: 'Início', path: '/' }],
 })
 </script>
 
