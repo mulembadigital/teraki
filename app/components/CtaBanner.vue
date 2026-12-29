@@ -13,7 +13,7 @@ withDefaults(
   },
 )
 
-const wa = computed(() => `https://wa.me/${site.value.whatsapp.replace(/\D/g, '')}`)
+const wa = computed(() => whatsappLink(site.value.whatsapp))
 </script>
 
 <template>

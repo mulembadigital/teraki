@@ -26,7 +26,7 @@ const errors = reactive<Record<string, string>>({})
 const sent = ref(false)
 const successRef = ref<HTMLElement | null>(null)
 
-const wa = computed(() => `https://wa.me/${site.value.whatsapp.replace(/\D/g, '')}`)
+const wa = computed(() => whatsappLink(site.value.whatsapp))
 
 function validate() {
   for (const k of Object.keys(errors)) delete errors[k]

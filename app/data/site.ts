@@ -29,7 +29,7 @@ export const site: Site = {
   province: 'Huambo',
   address: 'Cidade Baixa, Rua Garcia da Horta, Casa s/ número, Huambo, Angola',
   phone: '+244 900 000 000', // PLACEHOLDER
-  whatsapp: '+244 900 000 000', // PLACEHOLDER
+  whatsapp: '+244 943 313 125',
   email: 'geral@teraki.co.ao', // PLACEHOLDER
   hours: 'Segunda a sexta, 08h00 – 17h00',
   domain: 'https://teraki.org',
