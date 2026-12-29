@@ -1,0 +1,62 @@
+name: Imagem do site
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [strapi-publish]
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'public/**'
+      - 'nuxt.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'Dockerfile.site'
+      - 'nginx-site.conf'
+      - '.github/workflows/site.yml'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Construir imagem do site
+        run: docker build -f Dockerfile.site --build-arg STRAPI_URL=https://admin.teraki.org -t ghcr.io/mulembadigital/teraki-cms:site .
+
+      - name: Validar imagem
+        run: |
+          docker run -d --name site -p 127.0.0.1:8080:80 ghcr.io/mulembadigital/teraki-cms:site
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8080/ >/tmp/site-home.html; then break; fi
+            sleep 1
+          done
+          grep -q '<title>' /tmp/site-home.html
+          curl -fsS http://127.0.0.1:8080/blog/ | grep -q 'Blog'
+          docker rm -f site
+
+      - name: Publicar imagem do site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push ghcr.io/mulembadigital/teraki-cms:site
+
+      - name: Atualizar site no Coolify
+        if: vars.COOLIFY_DEPLOY_ENABLED == 'true'
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+        run: |
+          curl -fsS --retry 5 --retry-delay 15 --retry-connrefused --max-time 30 \
+            -X POST "https://painel.mulemba.digital/api/v1/deploy" \
+            -H "Authorization: Bearer $COOLIFY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"uuid":"lslm8dtbzbhbbayn9mrz7y9i"}'
